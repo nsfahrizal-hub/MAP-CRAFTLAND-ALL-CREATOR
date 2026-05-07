@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAP CRAFTLAND ALL CREATOR</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+/* LATAR RGB */
+
+body{
+  background:linear-gradient(
+    -45deg,
+    #ff0000,
+    #ff7300,
+    #fffb00,
+    #48ff00,
+    #00ffd5,
+    #002bff,
+    #7a00ff,
+    #ff00c8
+  );
+  background-size:400% 400%;
+  animation:rgbbg 10s ease infinite;
+  overflow-y:auto;
+}
+
+/* ANIMASI RGB */
+
+@keyframes rgbbg{
+
+  0%{
+    background-position:0% 50%;
+  }
+
+  50%{
+    background-position:100% 50%;
+  }
+
+  100%{
+    background-position:0% 50%;
+  }
+
+}
+
+/* HEADER */
+
+.header{
+  background:#2d8cff;
+  padding:20px;
+  border-bottom-left-radius:20px;
+  border-bottom-right-radius:20px;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+/* MENU */
+
+.menu{
+  display:flex;
+  justify-content:center;
+  margin-top:20px;
+}
+
+.menu button{
+  border:none;
+  padding:16px 28px;
+  border-radius:20px;
+  background:#2d5f9b;
+  color:white;
+  font-size:20px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* CONTAINER MAP */
+
+.container{
+  padding:18px;
+}
+
+/* CARD MAP */
+
+.card{
+  background:#dfe5e5;
+  border-radius:24px;
+  padding:18px;
+  margin-bottom:24px;
+  box-shadow:0 5px 10px rgba(0,0,0,0.1);
+  border-bottom:6px solid #0d6686;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.card:hover{
+  transform:scale(1.01);
+}
+
+/* TOP */
+
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+}
+
+.left{
+  display:flex;
+  gap:14px;
+}
+
+/* EMOJI */
+
+.text-logo{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  background:#2d5f9b;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:30px;
+  font-weight:bold;
+}
+
+/* JUDUL */
+
+.title{
+  font-size:22px;
+  font-weight:bold;
+  color:#111;
+  margin-top:20px;
+}
+
+/* BUTTON KODE */
+
+.codes{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.code-btn{
+  border:2px solid #888;
+  background:white;
+  border-radius:6px;
+  padding:8px 14px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* BANNER */
+
+.banner{
+  width:100%;
+  height:220px;
+  border-radius:18px;
+  margin-top:18px;
+  background:#bfc8cc;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:40px;
+  font-weight:bold;
+  color:#2d5f9b;
+}
+
+/* HALAMAN USER */
+
+.user-page{
+  display:none;
+  padding:15px;
+}
+
+/* USER CARD */
+
+.user-card{
+  background:white;
+  border-radius:20px;
+  padding:15px;
+  margin-bottom:15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+/* USER LEFT */
+
+.user-left{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+/* AVATAR */
+
+.avatar{
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  background:#ddd;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:35px;
+}
+
+/* INFO */
+
+.info h2{
+  font-size:22px;
+  color:black;
+}
+
+.info p{
+  color:gray;
+  font-size:17px;
+  margin-top:4px;
+}
+
+/* FOLLOW BUTTON */
+
+.follow-btn{
+  border:none;
+  background:#ff2060;
+  color:white;
+  padding:14px 24px;
+  border-radius:18px;
+  font-size:20px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+
+  <div class="menu">
+
+    <button onclick="toggleHalaman()">
+      MAP CRAFTLAND ALL CREATOR
+    </button>
+
+  </div>
+
+</div>
+
+<!-- HALAMAN MAP -->
+<div class="container" id="container"></div>
+
+<!-- HALAMAN USER -->
+<div class="user-page" id="userPage"></div>
+
+<script>
+
+const container = document.getElementById("container");
+const userPage = document.getElementById("userPage");
+
+/* STATUS HALAMAN */
+
+let halamanUser = false;
+
+/* LINK MAP */
+
+const links = [
+
+"https://contoh1.com",
+"https://contoh2.com",
+"https://contoh3.com",
+"https://contoh4.com",
+"https://contoh5.com",
+
+"https://contoh6.com",
+"https://contoh7.com",
+"https://contoh8.com",
+"https://contoh9.com",
+"https://contoh10.com",
+
+"https://contoh11.com",
+"https://contoh12.com",
+"https://contoh13.com",
+"https://contoh14.com",
+"https://contoh15.com",
+
+"https://contoh16.com",
+"https://contoh17.com",
+"https://contoh18.com",
+"https://contoh19.com",
+"https://contoh20.com",
+
+"https://contoh21.com",
+"https://contoh22.com",
+"https://contoh23.com",
+"https://contoh24.com",
+"https://contoh25.com",
+
+"https://contoh26.com",
+"https://contoh27.com",
+"https://contoh28.com",
+"https://contoh29.com",
+"https://contoh30.com",
+
+"https://contoh31.com",
+"https://contoh32.com",
+"https://contoh33.com",
+"https://contoh34.com",
+"https://contoh35.com",
+
+"https://contoh36.com",
+"https://contoh37.com",
+"https://contoh38.com",
+"https://contoh39.com",
+"https://contoh40.com",
+
+"https://contoh41.com",
+"https://contoh42.com",
+"https://contoh43.com",
+"https://contoh44.com",
+"https://contoh45.com",
+
+"https://contoh46.com",
+"https://contoh47.com",
+"https://contoh48.com",
+"https://contoh49.com",
+"https://contoh50.com"
+
+];
+
+/* LINK TIKTOK */
+
+const tiktokLinks = [
+
+"https://tiktok.com/@creator1",
+"https://tiktok.com/@creator2",
+"https://tiktok.com/@creator3",
+"https://tiktok.com/@creator4",
+"https://tiktok.com/@creator5",
+
+"https://tiktok.com/@creator6",
+"https://tiktok.com/@creator7",
+"https://tiktok.com/@creator8",
+"https://tiktok.com/@creator9",
+"https://tiktok.com/@creator10",
+
+"https://tiktok.com/@creator11",
+"https://tiktok.com/@creator12",
+"https://tiktok.com/@creator13",
+"https://tiktok.com/@creator14",
+"https://tiktok.com/@creator15",
+
+"https://tiktok.com/@creator16",
+"https://tiktok.com/@creator17",
+"https://tiktok.com/@creator18",
+"https://tiktok.com/@creator19",
+"https://tiktok.com/@creator20",
+
+"https://tiktok.com/@creator21",
+"https://tiktok.com/@creator22",
+"https://tiktok.com/@creator23",
+"https://tiktok.com/@creator24",
+"https://tiktok.com/@creator25",
+
+"https://tiktok.com/@creator26",
+"https://tiktok.com/@creator27",
+"https://tiktok.com/@creator28",
+"https://tiktok.com/@creator29",
+"https://tiktok.com/@creator30",
+
+"https://tiktok.com/@creator31",
+"https://tiktok.com/@creator32",
+"https://tiktok.com/@creator33",
+"https://tiktok.com/@creator34",
+"https://tiktok.com/@creator35",
+
+"https://tiktok.com/@creator36",
+"https://tiktok.com/@creator37",
+"https://tiktok.com/@creator38",
+"https://tiktok.com/@creator39",
+"https://tiktok.com/@creator40",
+
+"https://tiktok.com/@creator41",
+"https://tiktok.com/@creator42",
+"https://tiktok.com/@creator43",
+"https://tiktok.com/@creator44",
+"https://tiktok.com/@creator45",
+
+"https://tiktok.com/@creator46",
+"https://tiktok.com/@creator47",
+"https://tiktok.com/@creator48",
+"https://tiktok.com/@creator49",
+"https://tiktok.com/@creator50"
+
+];
+
+/* KODE */
+
+const kode = [
+
+"KODE-1","KODE-2","KODE-3","KODE-4","KODE-5",
+"KODE-6","KODE-7","KODE-8","KODE-9","KODE-10",
+
+"KODE-11","KODE-12","KODE-13","KODE-14","KODE-15",
+"KODE-16","KODE-17","KODE-18","KODE-19","KODE-20",
+
+"KODE-21","KODE-22","KODE-23","KODE-24","KODE-25",
+"KODE-26","KODE-27","KODE-28","KODE-29","KODE-30",
+
+"KODE-31","KODE-32","KODE-33","KODE-34","KODE-35",
+"KODE-36","KODE-37","KODE-38","KODE-39","KODE-40",
+
+"KODE-41","KODE-42","KODE-43","KODE-44","KODE-45",
+"KODE-46","KODE-47","KODE-48","KODE-49","KODE-50"
+
+];
+
+/* EMOJI */
+
+const emoji = [
+
+"🔥","⚡","🎮","🚀","👑",
+"💎","🌈","🎯","🌀","🧩",
+
+"🐉","🦅","🍀","🌙","☀️",
+"🎧","📱","💥","🛡️","🎲",
+
+"🏆","🎨","🎵","🕹️","💻",
+"📦","🔮","🧠","🪐","🌊",
+
+"❄️","☁️","🌸","🍎","🍕",
+"🚗","✈️","🚁","🎁","🧸",
+
+"🐱","🐼","🦊","🐸","🐧",
+"🦄","🐬","🍉","🌟","❤️"
+
+];
+
+/* BUAT 50 MAP */
+
+for(let i = 1; i <= 50; i++){
+
+container.innerHTML += `
+
+<div class="card" onclick="bukaLink('${links[i-1]}')">
+
+<div class="top">
+
+<div class="left">
+
+<div class="text-logo">
+${emoji[i-1]}
+</div>
+
+<div>
+<div class="title">
+Judul Maps ${i}
+</div>
+</div>
+
+</div>
+
+<div class="codes">
+
+<button 
+class="code-btn"
+onclick="salinKode(event,'${kode[i-1]}')"
+>
+🇮🇩 Kode
+</button>
+
+</div>
+
+</div>
+
+<div class="banner">
+MAPS ${i}
+</div>
+
+</div>
+
+`;
+
+}
+
+/* BUKA LINK MAP */
+
+function bukaLink(url){
+
+window.location.href = url;
+
+}
+
+/* SALIN KODE */
+
+function salinKode(event,text){
+
+event.stopPropagation();
+
+navigator.clipboard.writeText(text);
+
+alert("Kode berhasil disalin:\n" + text);
+
+}
+
+/* TOGGLE HALAMAN */
+
+function toggleHalaman(){
+
+if(halamanUser == false){
+
+container.style.display = "none";
+
+userPage.style.display = "block";
+
+halamanUser = true;
+
+}else{
+
+container.style.display = "block";
+
+userPage.style.display = "none";
+
+halamanUser = false;
+
+}
+
+}
+
+/* BUAT 50 USER */
+
+for(let i = 1; i <= 50; i++){
+
+userPage.innerHTML += `
+
+<div class="user-card">
+
+<div class="user-left">
+
+<div class="avatar">
+${emoji[i-1]}
+</div>
+
+<div class="info">
+
+<h2>Pengguna ${i}</h2>
+
+<p>@creator${i}</p>
+
+<p>${100+i} pengikut</p>
+
+</div>
+
+</div>
+
+<button 
+class="follow-btn"
+onclick="window.open('${tiktokLinks[i-1]}')"
+>
+Ikuti
+</button>
+
+</div>
+
+`;
+
+}
+
+</script>
+
+</body>
+  </html>
